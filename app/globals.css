@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #FAF7F2;
+  --cream: #F3ECE0;
+  --ink: #0E0E10;
+  --cherry: #D1122F;
+  --cherry-deep: #A30D24;
+  --lavender: #DCD3F2;
+  --sky: #CFE2F7;
+  --hairline: rgba(14, 14, 16, 0.12);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-cherry: var(--cherry);
+  --color-cherry-deep: var(--cherry-deep);
+  --color-lavender: var(--lavender);
+  --color-sky: var(--sky);
+  --color-hairline: var(--hairline);
+
+  --font-serif: var(--font-bodoni-moda), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--cherry);
+    color: var(--paper);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 57px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cherry);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle static paper grain overlay (feTurbulence, pointer-events-none, not animated) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Editorial gingham swatch utility for small accent panels */
+.gingham-cherry {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(209, 18, 47, 0.08) 50%, transparent 50%),
+    linear-gradient(rgba(209, 18, 47, 0.08) 50%, transparent 50%);
+  background-size: 16px 16px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--cherry);
+  color: var(--paper);
+  padding: 0.625rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* CSS-only hero intro reveal (no JS, visible fallback if animation unsupported) */
+@keyframes hero-mask-reveal {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cherry-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal-line {
+    display: inline-block;
+    animation: hero-mask-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-reveal-line-delay {
+    display: inline-block;
+    animation: hero-mask-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  }
+
+  .hero-fade-in {
+    animation: hero-fade-up 550ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  .cherry-dot-pulse {
+    animation: cherry-pulse 2.4s ease-in-out infinite;
+  }
+
+  .hero-polaroid-enter {
+    animation: hero-polaroid-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms both;
+  }
+
+  .hero-bow-pop {
+    animation: hero-bow-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 600ms both;
+  }
+}
+
+@keyframes hero-polaroid-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) rotate(-8deg) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(4deg) scale(1);
+  }
+}
+
+@keyframes hero-bow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-polaroid-enter {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes wax-stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wax-stamp-enter {
+    animation: wax-stamp-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+/* Section tone CSS variables */
+.tone-paper {
+  --section-bg: var(--paper);
+  --section-fg: var(--ink);
+  --section-muted: rgba(14, 14, 16, 0.72);
+  --section-hairline: rgba(14, 14, 16, 0.15);
+  --section-btn-bg: var(--cherry);
+  --section-btn-fg: var(--paper);
+  --section-btn-hover-bg: var(--cherry-deep);
+  --section-btn-hover-fg: var(--paper);
+}
+
+.tone-lavender {
+  --section-bg: var(--lavender);
+  --section-fg: var(--ink);
+  --section-muted: rgba(14, 14, 16, 0.75);
+  --section-hairline: rgba(14, 14, 16, 0.18);
+  --section-btn-bg: var(--ink);
+  --section-btn-fg: var(--paper);
+  --section-btn-hover-bg: var(--cherry);
+  --section-btn-hover-fg: var(--paper);
+}
+
+.tone-sky {
+  --section-bg: var(--sky);
+  --section-fg: var(--ink);
+  --section-muted: rgba(14, 14, 16, 0.75);
+  --section-hairline: rgba(14, 14, 16, 0.18);
+  --section-btn-bg: var(--ink);
+  --section-btn-fg: var(--paper);
+  --section-btn-hover-bg: var(--cherry);
+  --section-btn-hover-fg: var(--paper);
+}
+
+.tone-cherry {
+  --section-bg: var(--cherry);
+  --section-fg: var(--paper);
+  --section-muted: rgba(250, 247, 242, 0.85);
+  --section-hairline: rgba(250, 247, 242, 0.2);
+  --section-btn-bg: var(--paper);
+  --section-btn-fg: var(--ink);
+  --section-btn-hover-bg: var(--ink);
+  --section-btn-hover-fg: var(--paper);
+}
+
+.tone-ink {
+  --section-bg: var(--ink);
+  --section-fg: var(--paper);
+  --section-muted: rgba(250, 247, 242, 0.7);
+  --section-hairline: rgba(250, 247, 242, 0.15);
+  --section-btn-bg: var(--paper);
+  --section-btn-fg: var(--ink);
+  --section-btn-hover-bg: var(--cherry);
+  --section-btn-hover-fg: var(--paper);
+}
+
+.section-toned {
+  background-color: var(--section-bg);
+  color: var(--section-fg);
+  border-color: var(--section-hairline);
+}
+
+/* CSS-only marquee strip */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: page-enter 3000ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
