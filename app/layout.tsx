@@ -4,6 +4,9 @@ import { MotionRoot } from "@/components/motion/MotionRoot";
 import { site } from "@/content";
 import "./globals.css";
 
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from '@vercel/analytics/next';
+
 const bodoniModa = Bodoni_Moda({
   weight: "400",
   style: ["normal", "italic"],
@@ -81,6 +84,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden="true" className="paper-grain" />
         <div id="main-content" className="flex-1 flex flex-col">
           {children}
+          <SpeedInsights />
+          <Analytics />
+
         </div>
         <MotionRoot />
         <script

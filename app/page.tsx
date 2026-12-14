@@ -7,6 +7,7 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { TestimonialsAchievements } from "@/components/sections/TestimonialsAchievements";
 import { TopBar } from "@/components/sections/TopBar";
 
+
 export default function Home() {
   return (
     <>
@@ -20,6 +21,7 @@ export default function Home() {
         <ContactTeaser />
       </main>
       <Footer />
+
     </>
   );
 }
